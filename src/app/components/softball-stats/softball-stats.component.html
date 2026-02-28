@@ -1,0 +1,93 @@
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold text-slate-900">Softball Stats</h1>
+    <div class="flex items-center gap-4 bg-white px-6 py-3 rounded-xl border border-slate-200 shadow-sm">
+      <span class="text-slate-500 font-medium">Season Average:</span>
+      <span class="text-3xl font-black text-orange-500 leading-none">{{ getAverage() }}</span>
+    </div>
+  </div>
+
+  <!-- Entry Form -->
+  <div class="card-modern">
+    <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+      <span class="text-2xl">⚾</span> Add Game Stats
+    </h3>
+    <form (submit)="addStat(); $event.preventDefault()" class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <label class="label-modern">Date</label>
+          <input type="date" [(ngModel)]="newStat.date" name="date" class="input-modern" required>
+        </div>
+        <div>
+          <label class="label-modern">Opponent</label>
+          <input type="text" [(ngModel)]="newStat.opponent" name="opponent" placeholder="Team Name" class="input-modern" required>
+        </div>
+        <div>
+          <label class="label-modern">At Bats</label>
+          <input type="number" [(ngModel)]="newStat.atBats" name="atBats" class="input-modern">
+        </div>
+        <div>
+          <label class="label-modern">Hits</label>
+          <input type="number" [(ngModel)]="newStat.hits" name="hits" class="input-modern">
+        </div>
+        <div>
+          <label class="label-modern">Runs</label>
+          <input type="number" [(ngModel)]="newStat.runs" name="runs" class="input-modern">
+        </div>
+        <div>
+          <label class="label-modern">RBIs</label>
+          <input type="number" [(ngModel)]="newStat.rbis" name="rbis" class="input-modern">
+        </div>
+      </div>
+      <div class="flex justify-end border-t border-slate-100 pt-6">
+        <button type="submit" class="btn-primary w-full sm:w-auto px-12">Save Game</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Game History Table -->
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+      <h3 class="font-bold text-slate-900 uppercase tracking-wider text-xs">Game History</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-slate-100">
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Date</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Opponent</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">AB</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">H</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">R</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">RBI</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">AVG</th>
+            <th class="px-6 py-4"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-50">
+          <tr *ngFor="let stat of stats()" class="hover:bg-slate-50 transition-colors">
+            <td class="px-6 py-4 text-slate-600">{{ stat.date }}</td>
+            <td class="px-6 py-4 font-medium text-slate-900">{{ stat.opponent }}</td>
+            <td class="px-6 py-4 text-slate-600">{{ stat.atBats }}</td>
+            <td class="px-6 py-4 text-slate-600 font-medium">{{ stat.hits }}</td>
+            <td class="px-6 py-4 text-slate-600">{{ stat.runs }}</td>
+            <td class="px-6 py-4 text-slate-600">{{ stat.rbis }}</td>
+            <td class="px-6 py-4">
+              <span class="bg-orange-50 text-orange-700 px-2.5 py-1 rounded-md text-sm font-bold">
+                {{ (stat.atBats > 0 ? stat.hits / stat.atBats : 0).toFixed(3) }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button (click)="deleteStat(stat.id)" class="text-slate-400 hover:text-red-500 p-2 transition-colors">
+                🗑️
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="stats().length === 0">
+            <td colspan="8" class="px-6 py-12 text-center text-slate-500 italic">No games recorded yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

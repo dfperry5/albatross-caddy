@@ -1,0 +1,93 @@
+<div class="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+  <div class="flex items-center justify-between">
+    <h1 class="text-3xl font-bold text-slate-900">Indoor League</h1>
+    <div class="flex items-center gap-4 bg-white px-6 py-3 rounded-xl border border-slate-200 shadow-sm">
+      <span class="text-slate-500 font-medium text-right leading-tight">9-Hole Scramble<br>Season Avg:</span>
+      <span class="text-3xl font-black text-blue-500 leading-none">{{ getAverageScore() }}</span>
+    </div>
+  </div>
+
+  <!-- Entry Form -->
+  <div class="card-modern">
+    <h3 class="text-lg font-bold text-slate-900 mb-6 flex items-center gap-2">
+      <span class="text-2xl">💻</span> Add League Night
+    </h3>
+    <form (submit)="addRound(); $event.preventDefault()" class="space-y-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div>
+          <label class="label-modern">Date</label>
+          <input type="date" [(ngModel)]="newRound.date" name="date" class="input-modern" required>
+        </div>
+        <div>
+          <label class="label-modern">Course</label>
+          <input type="text" [(ngModel)]="newRound.course" name="course" placeholder="St Andrews (Sim)" class="input-modern" required>
+        </div>
+        <div>
+          <label class="label-modern">Team Score</label>
+          <input type="number" [(ngModel)]="newRound.score" name="score" class="input-modern">
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label class="label-modern">Teammates (comma separated)</label>
+          <input type="text" [(ngModel)]="teammatesInput" name="teammates" placeholder="John Smith, Mike Jones" class="input-modern">
+        </div>
+        <div class="sm:col-span-2 lg:col-span-3">
+          <label class="label-modern">Session Notes</label>
+          <textarea [(ngModel)]="newRound.notes" name="notes" placeholder="How was the scramble? (e.g., Putter was on fire, team chemistry was great)" class="input-modern min-h-[100px] py-3"></textarea>
+        </div>
+      </div>
+      <div class="flex justify-end border-t border-slate-100 pt-6">
+        <button type="submit" class="btn-primary w-full sm:w-auto px-12">Save Round</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Round History Table -->
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+    <div class="px-6 py-4 border-b border-slate-100 bg-slate-50/50">
+      <h3 class="font-bold text-slate-900 uppercase tracking-wider text-xs">League History</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left">
+        <thead>
+          <tr class="border-b border-slate-100">
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Date</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Course</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Score</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Teammates</th>
+            <th class="px-6 py-4 text-sm font-semibold text-slate-600">Notes</th>
+            <th class="px-6 py-4"></th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-50">
+          <tr *ngFor="let round of rounds()" class="hover:bg-slate-50 transition-colors">
+            <td class="px-6 py-4 text-slate-600 whitespace-nowrap">{{ round.date }}</td>
+            <td class="px-6 py-4 font-medium text-slate-900">{{ round.course }}</td>
+            <td class="px-6 py-4">
+              <span class="bg-blue-50 text-blue-700 px-2.5 py-1 rounded-md text-sm font-bold">
+                {{ round.score }}
+              </span>
+            </td>
+            <td class="px-6 py-4 text-slate-600">
+              <div class="flex flex-wrap gap-1">
+                <span *ngFor="let mate of round.teammates" class="bg-slate-100 text-slate-600 px-2 py-0.5 rounded text-xs whitespace-nowrap">
+                  {{ mate }}
+                </span>
+              </div>
+            </td>
+            <td class="px-6 py-4 text-slate-500 text-sm max-w-xs truncate" [title]="round.notes || ''">
+              {{ round.notes || '-' }}
+            </td>
+            <td class="px-6 py-4 text-right">
+              <button (click)="deleteRound(round.id)" class="text-slate-400 hover:text-red-500 p-2 transition-colors">
+                🗑️
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="rounds().length === 0">
+            <td colspan="6" class="px-6 py-12 text-center text-slate-500 italic">No rounds recorded yet.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

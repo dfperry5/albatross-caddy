@@ -1,0 +1,67 @@
+<div class="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-700">
+  <div class="text-center space-y-3">
+    <h1 class="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">Your Rec League HQ</h1>
+    <p class="text-lg text-slate-500 max-w-2xl mx-auto">Track your stats, analyze your rounds, and keep the competitive spirit alive across all your activities.</p>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pt-6">
+    <!-- Softball Card -->
+    <div class="group relative card-modern cursor-pointer" routerLink="/softball">
+      <div class="absolute inset-x-0 -top-px h-1 bg-gradient-to-r from-orange-400 to-orange-500 rounded-t-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      <div class="space-y-6">
+        <div class="w-14 h-14 bg-orange-50 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">⚾</div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Softball Stats</h2>
+          <p class="text-slate-500 mt-1">{{ softballCount() }} games recorded</p>
+        </div>
+        <div class="flex items-center text-forest font-semibold gap-2">
+          View Stats <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Outdoor Golf Card -->
+    <div class="group relative card-modern cursor-pointer" routerLink="/outdoor-golf">
+      <div class="absolute inset-x-0 -top-px h-1 bg-gradient-to-r from-forest to-forest-light rounded-t-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      <div class="space-y-6">
+        <div class="w-14 h-14 bg-emerald-50 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">⛳</div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Outdoor Golf</h2>
+          <p class="text-slate-500 mt-1">{{ outdoorCount() }} rounds recorded</p>
+        </div>
+        <div class="flex items-center text-forest font-semibold gap-2">
+          View Rounds <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indoor Golf Card -->
+    <div class="group relative card-modern cursor-pointer" routerLink="/indoor-golf">
+      <div class="absolute inset-x-0 -top-px h-1 bg-gradient-to-r from-blue-400 to-blue-500 rounded-t-xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+      <div class="space-y-6">
+        <div class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl group-hover:scale-110 transition-transform">💻</div>
+        <div>
+          <h2 class="text-2xl font-bold text-slate-900">Indoor League</h2>
+          <p class="text-slate-500 mt-1">{{ indoorCount() }} league nights</p>
+        </div>
+        <div class="flex items-center text-forest font-semibold gap-2">
+          View League <span class="group-hover:translate-x-1 transition-transform">→</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Quick Actions / Mini Stats -->
+  <div class="mt-16 bg-slate-100 rounded-2xl p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+    <div class="flex items-center gap-6">
+      <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center shadow-sm text-2xl">🏆</div>
+      <div>
+        <h3 class="font-bold text-slate-900">Always Improving</h3>
+        <p class="text-slate-500">Track every session to see your progress over time.</p>
+      </div>
+    </div>
+    <div class="flex gap-4">
+      <button class="btn-primary" routerLink="/outdoor-golf">Quick Add Round</button>
+    </div>
+  </div>
+</div>
